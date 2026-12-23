@@ -111,4 +111,4 @@ iPad 13" (2064×2752): `store/ipad-01.png` … `store/ipad-08.png`
 - Price: USD 3.99, base storefront USA; all territories except mainland China (CHN).
 - App Privacy: Data Not Collected (no tracking, no third-party SDKs, no analytics; localStorage-only save in app container).
 - Age rating: 9+ — infrequent/mild cartoon or fantasy violence; infrequent/mild horror/fear themes; no gambling, no web access, no user-generated content, no social features.
-- Copyright: 2026 Sablewake.
+- Copyright: 2026 Xing Li.
