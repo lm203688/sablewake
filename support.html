@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="dark">
+<title>Support — Sablewake: Ember Horde</title>
+<style>
+  :root { --bg:#080712; --panel:rgba(20,17,40,.78); --line:rgba(224,184,120,.20); --gold:#ffc857; --ember:#ff8a3d; --teal:#58d6c2; --violet:#a78bfa; --ink:#f6eee0; --muted:#b8ac97; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; line-height:1.68; -webkit-font-smoothing:antialiased; }
+  body::before { content:""; position:fixed; inset:0; z-index:-2; background:radial-gradient(760px 480px at 88% 2%,rgba(255,138,61,.16),transparent 65%),radial-gradient(640px 460px at 6% 32%,rgba(167,139,250,.13),transparent 65%),linear-gradient(180deg,#080712,#17102c 55%,#0b0918); }
+  a { color:var(--gold); }
+  .wrap { max-width:920px; margin:0 auto; padding:0 22px; }
+  header { border-bottom:1px solid var(--line); background:rgba(8,7,18,.84); backdrop-filter:blur(12px); position:sticky; top:0; z-index:5; }
+  header .wrap { display:flex; align-items:center; gap:16px; min-height:60px; }
+  .brand { font-weight:800; letter-spacing:.1em; color:var(--ink); text-decoration:none; }
+  header nav { margin-left:auto; display:flex; gap:18px; font-size:13px; font-weight:700; letter-spacing:.07em; text-transform:uppercase; }
+  header nav a { color:var(--muted); text-decoration:none; }
+  header nav a:hover { color:var(--gold); }
+  main { padding:54px 0 70px; }
+  .eyebrow { font-size:12px; font-weight:700; letter-spacing:.22em; text-transform:uppercase; color:var(--ember); }
+  h1 { margin:8px 0 8px; font-size:clamp(36px,6vw,56px); line-height:1.05; }
+  .lede { color:var(--muted); margin:0 0 26px; max-width:700px; }
+  h2 { margin:36px 0 14px; font-size:24px; letter-spacing:.02em; color:var(--gold); }
+  .panel { border:1px solid var(--line); background:var(--panel); border-radius:16px; padding:20px 22px; margin-bottom:14px; }
+  .panel h3 { margin:0 0 8px; font-size:18px; color:var(--gold); }
+  .panel p { margin:0 0 8px; color:#d9cfbd; }
+  .panel p:last-child { margin-bottom:0; }
+  ul { margin:8px 0 0; padding-left:20px; color:#d9cfbd; }
+  li { margin-bottom:7px; }
+  .steps { display:grid; grid-template-columns:repeat(2,1fr); gap:14px; }
+  .step { border:1px solid var(--line); background:var(--panel); border-radius:16px; padding:18px 20px; }
+  .step .n { display:inline-grid; place-items:center; width:28px; height:28px; border-radius:8px; background:rgba(255,200,87,.14); color:var(--gold); font-weight:800; margin-bottom:8px; border:1px solid rgba(255,200,87,.45); }
+  .step h3 { margin:0 0 6px; font-size:17px; }
+  .step p { margin:0; color:#d6cbb8; font-size:15px; }
+  .rule { border-left:3px solid var(--gold); padding:10px 16px; background:rgba(255,200,87,.06); border-radius:0 10px 10px 0; margin:12px 0; color:#ffe9bd; }
+  .rule.c { border-color:var(--teal); background:rgba(88,214,194,.06); color:#c9f7ff; }
+  .rule.v { border-color:var(--violet); background:rgba(167,139,250,.07); color:#e4dbff; }
+  .contact { border-color:rgba(255,200,87,.5); }
+  .contact a { color:var(--gold); font-weight:700; }
+  footer { border-top:1px solid var(--line); padding:24px 0 36px; color:var(--muted); font-size:14px; }
+  footer .wrap { display:flex; flex-wrap:wrap; gap:12px 20px; justify-content:space-between; }
+  footer a { color:#e6d7bc; font-weight:600; }
+  @media (max-width:680px) { .steps { grid-template-columns:1fr; } header .wrap { flex-wrap:wrap; padding-top:8px; padding-bottom:8px; } header nav { margin-left:0; gap:12px; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="brand" href="index.html">SABLEWAKE</a>
+    <nav aria-label="Pages">
+      <a href="index.html">Home</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="support.html" aria-current="page">Support</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="eyebrow">Support</div>
+  <h1>How to keep the watch.</h1>
+  <p class="lede">Sablewake: Ember Horde is a premium offline game for iPhone and iPad. Everything you need to play, understand a run, or recover your bearings is below.</p>
+
+  <h2>Quick controls</h2>
+  <div class="steps">
+    <div class="step">
+      <div class="n">1</div>
+      <h3>Move</h3>
+      <p>Touch and drag anywhere on the battlefield. Your Lamplighter follows your thumb. Keyboard: WASD or arrow keys.</p>
+    </div>
+    <div class="step">
+      <div class="n">2</div>
+      <h3>Attack</h3>
+      <p>Relics aim and strike on their own. You never tap enemies. Focus on kiting and collecting XP gems and drops.</p>
+    </div>
+    <div class="step">
+      <div class="n">3</div>
+      <h3>Wick Burst</h3>
+      <p>Tap the ember seal at the bottom right when it glows gold to spend a charge: scald nearby shades and gain a brief ward.</p>
+    </div>
+    <div class="step">
+      <div class="n">4</div>
+      <h3>Pause</h3>
+      <p>Tap the pause button at the top right. From there you can resume, restart the watch or abandon to the result screen.</p>
+    </div>
+  </div>
+
+  <div class="rule">
+    <strong>Build rule of thumb:</strong> six relics and six rites fill a build. Level a relic to 5 and its linked rite to 3 to unlock an Awakening gold card on your next level-up. Check <em>Relics</em> in the Compendium for every pairing.
+  </div>
+  <div class="rule c">
+    <strong>Cinder chains:</strong> when a marked shade dies, it bursts and spreads Cinder to nearby enemies. Group enemies before popping a marked one to turn one death into a chain reaction.
+  </div>
+  <div class="rule v">
+    <strong>Blaze heat:</strong> killing enemies raises Blaze and increases your damage; taking a hit cools it. Use Wick Burst before being surrounded rather than after.
+  </div>
+
+  <h2>Frequently asked questions</h2>
+  <div class="panel">
+    <h3>Does the game need an internet connection?</h3>
+    <p>No. Sablewake is fully offline. No account is required, and no data is collected. See the <a href="privacy.html">privacy policy</a>.</p>
+  </div>
+  <div class="panel">
+    <h3>Are there ads or in-app purchases?</h3>
+    <p>No. The game is a one-time paid download with no ads, no in-app purchases, no subscriptions and no loot boxes. The Unlit Lamplighter and all lore are earned by playing.</p>
+  </div>
+  <div class="panel">
+    <h3>How does Daily Watch choose its seed?</h3>
+    <p>It uses your device’s local date, so everyone playing on the same date gets the same Wren/Cinder setup. One scored attempt counts per day toward your streak; the result screen tells you your streak and daily best.</p>
+  </div>
+  <div class="panel">
+    <h3>How do I unlock the other Lamplighters?</h3>
+    <p>Survive 3:00 in any vigil to unlock Mara, survive 6:00 to unlock Sister Ione, Awaken a relic once to unlock Tobias, and defeat the Unlit King to unlock The Unlit. Progress is saved automatically after each watch.</p>
+  </div>
+  <div class="panel">
+    <h3>Why did my run end at 8:00?</h3>
+    <p>Dawn breaks when the Unlit King falls at the final bell. If he is still standing, the night overwhelms you and the watch ends in defeat. You keep the soot you gathered to spend in the Sanctum.</p>
+  </div>
+  <div class="panel">
+    <h3>Can I turn off music, vibration or damage numbers?</h3>
+    <p>Yes. Open <strong>Settings</strong> from the title screen to toggle music, sound effects, screen shake and damage numbers. Settings are stored locally.</p>
+  </div>
+  <div class="panel">
+    <h3>How do I reset my progress?</h3>
+    <p>Open <strong>Settings → Reset progress</strong>. This clears soot, permanent rites, unlocks, best scores, Daily Watch history and compendium discoveries, while keeping your audio and display settings. This cannot be undone.</p>
+  </div>
+  <div class="panel">
+    <h3>No sound is playing.</h3>
+    <p>Check the mute switch on the side of your device, raise the volume, and make sure Music and Sound Effects are enabled in the in-game Settings. Sablewake synthesises its audio live on the device, so no download is needed.</p>
+  </div>
+  <div class="panel">
+    <h3>Does my progress transfer to a new device?</h3>
+    <p>Progress is saved on your device and is not tied to an account. If your device backup includes app data, restoring that backup can carry your save over. We cannot recover a save that was deleted with the app.</p>
+  </div>
+
+  <h2>Troubleshooting</h2>
+  <div class="panel">
+    <p>If the game closes unexpectedly or a screen gets stuck: force-quit the app, reopen it, and check that iOS is up to date. Your save is written after each watch and after each purchase or setting change, so a restart rarely loses progress. If the issue continues, email us with your device model, iOS version and a short description of what happened.</p>
+  </div>
+
+  <div class="panel contact">
+    <h2 style="margin:0 0 8px;font-size:20px;">Contact support</h2>
+    <p>Email <a href="mailto:lm203688@gmail.com">lm203688@gmail.com</a>. We usually reply within a few business days. Please do not send passwords or payment details.</p>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>© 2026 Sablewake: Ember Horde</div>
+    <div><a href="index.html">Home</a> · <a href="privacy.html">Privacy</a></div>
+  </div>
+</footer>
+</body>
+</html>

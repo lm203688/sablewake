@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="Sablewake: Ember Horde — a one-thumb gothic survivor. Auto-striking relics, cinder-chain explosions and ten Awakenings, offline and premium on iPhone and iPad.">
+<title>Sablewake: Ember Horde — A One-Thumb Gothic Survivor</title>
+<style>
+  @font-face { font-family:"Sable Lato"; src:url("assets/fonts/Lato-Regular.ttf") format("truetype"); font-weight:400; font-display:swap; }
+  @font-face { font-family:"Sable Lato"; src:url("assets/fonts/Lato-Semibold.ttf") format("truetype"); font-weight:600; font-display:swap; }
+  @font-face { font-family:"Sable Lato"; src:url("assets/fonts/Lato-Bold.ttf") format("truetype"); font-weight:700 900; font-display:swap; }
+  :root {
+    --bg:#080712; --bg2:#17102c; --bg3:#0b0918;
+    --panel:rgba(20,17,40,.78); --line:rgba(224,184,120,.20);
+    --gold:#ffc857; --ember:#ff8a3d; --ivory:#f6eee0; --muted:#b8ac97;
+    --teal:#58d6c2; --violet:#a78bfa;
+  }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { margin:0; background:var(--bg); color:var(--ivory); font-family:"Sable Lato",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; line-height:1.65; -webkit-font-smoothing:antialiased; }
+  a { color:var(--gold); text-decoration:none; }
+  a:hover { text-decoration:underline; }
+  .bg-wrap { position:fixed; inset:0; z-index:-2; pointer-events:none;
+    background:
+      radial-gradient(820px 560px at 82% 6%, rgba(255,138,61,.17), transparent 65%),
+      radial-gradient(700px 520px at 10% 34%, rgba(167,139,250,.14), transparent 65%),
+      radial-gradient(900px 620px at 50% 88%, rgba(255,200,87,.10), transparent 68%),
+      linear-gradient(180deg, #080712 0%, #17102c 50%, #0b0918 100%); }
+  .rose-wrap { position:fixed; inset:0; z-index:-1; pointer-events:none; opacity:.5;
+    background:
+      radial-gradient(circle at 50% -12%, transparent 0 280px, rgba(224,184,120,.11) 280px 282px, transparent 283px 420px, rgba(167,139,250,.09) 420px 422px, transparent 423px 560px, rgba(224,184,120,.07) 560px 562px, transparent 563px 700px, rgba(167,139,250,.05) 700px 702px, transparent 703px); }
+  .wrap { max-width:1140px; margin:0 auto; padding:0 22px; }
+  header.site { position:sticky; top:0; z-index:20; background:rgba(8,7,18,.84); backdrop-filter:blur(14px); border-bottom:1px solid var(--line); }
+  header.site .wrap { display:flex; align-items:center; gap:18px; min-height:64px; }
+  .brand { display:flex; align-items:center; gap:10px; font-weight:800; letter-spacing:.09em; color:var(--ivory); }
+  .brand img { width:34px; height:34px; border-radius:9px; box-shadow:0 0 16px rgba(255,138,61,.35); }
+  .brand span small { display:block; font-size:10px; letter-spacing:.26em; color:var(--gold); font-weight:600; }
+  nav.top { margin-left:auto; display:flex; flex-wrap:wrap; gap:6px 18px; font-size:13px; letter-spacing:.08em; }
+  nav.top a { color:var(--muted); text-transform:uppercase; font-weight:700; }
+  nav.top a:hover { color:var(--gold); text-decoration:none; }
+  .hero { display:grid; grid-template-columns:1.06fr .94fr; gap:44px; align-items:center; padding:76px 22px 54px; }
+  .kicker { display:inline-flex; align-items:center; gap:10px; font-size:12px; font-weight:700; letter-spacing:.24em; text-transform:uppercase; color:var(--gold); }
+  .kicker::before { content:""; width:28px; height:2px; background:linear-gradient(90deg, var(--gold), var(--ember)); }
+  h1.title { margin:16px 0 6px; font-size:clamp(52px,8.4vw,100px); line-height:.93; letter-spacing:.03em; font-weight:900; color:#fff7e8;
+    text-shadow:0 0 34px rgba(255,138,61,.34), 0 4px 0 rgba(0,0,0,.35); }
+  .title em { display:block; font-style:normal; font-size:clamp(18px,2.6vw,28px); letter-spacing:.42em; color:var(--gold); margin-top:12px; text-shadow:0 0 18px rgba(255,200,87,.35); }
+  .subtitle { margin:14px 0 14px; font-size:clamp(16px,2vw,20px); font-weight:600; letter-spacing:.06em; color:#e7d9c0; }
+  .lede { margin:0 0 24px; max-width:560px; color:#d8cdbb; font-size:17px; }
+  .chips { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 26px; padding:0; list-style:none; }
+  .chips li { border:1px solid var(--line); background:rgba(20,17,40,.72); padding:6px 12px; border-radius:999px; font-size:12px; font-weight:700; letter-spacing:.07em; text-transform:uppercase; color:#eadfca; }
+  .chips li.p { border-color:rgba(255,200,87,.58); color:#ffe6a8; }
+  .chips li.c { border-color:rgba(88,214,194,.5); color:#bdf4ea; }
+  .chips li.v { border-color:rgba(167,139,250,.5); color:#dcd0ff; }
+  .actions { display:flex; flex-wrap:wrap; gap:12px; align-items:center; }
+  .btn { display:inline-block; padding:12px 20px; border-radius:11px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; font-size:13px; border:1px solid var(--gold); }
+  .btn.primary { background:linear-gradient(135deg, #ffc857, #ff8a3d); color:#1b1206; box-shadow:0 0 28px rgba(255,138,61,.32); }
+  .btn.ghost { color:var(--gold); border-color:rgba(255,200,87,.5); background:rgba(255,200,87,.06); }
+  .btn:hover { text-decoration:none; transform:translateY(-1px); }
+  .soon { font-size:12px; color:var(--muted); letter-spacing:.06em; }
+  .hero-art { position:relative; display:grid; grid-template-columns:1fr 1fr; gap:14px; align-items:end; }
+  .hero-art::before { content:""; position:absolute; inset:8% -5%; border-radius:50%; background:radial-gradient(circle, rgba(255,138,61,.26), rgba(167,139,250,.10) 52%, transparent 72%); filter:blur(22px); }
+  .hero-art img { position:relative; width:100%; height:auto; display:block; border-radius:18px; border:2px solid rgba(255,200,87,.55);
+    box-shadow:0 0 0 1px rgba(167,139,250,.28), 0 22px 54px rgba(0,0,0,.62), 0 0 44px rgba(255,138,61,.20); }
+  .hero-art img.shift { margin-bottom:34px; }
+  section { padding:56px 0; }
+  .section-head { margin-bottom:26px; }
+  .section-head .eyebrow { font-size:12px; font-weight:700; letter-spacing:.24em; text-transform:uppercase; color:var(--ember); }
+  h2 { margin:8px 0 8px; font-size:clamp(30px,4.2vw,46px); line-height:1.06; letter-spacing:.02em; font-weight:900; color:#fff6e4; }
+  .section-head p { margin:0; color:var(--muted); max-width:780px; font-size:16px; }
+  .panel { border:1px solid var(--line); background:var(--panel); border-radius:18px; padding:22px; box-shadow:0 18px 50px rgba(0,0,0,.28); }
+  .loop { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+  .loop .panel h3 { margin:0 0 6px; font-size:19px; letter-spacing:.02em; color:var(--gold); }
+  .loop .panel p { margin:0; color:#d6cbb8; font-size:15px; }
+  .loop .num { display:inline-grid; place-items:center; width:30px; height:30px; border-radius:9px; border:1px solid rgba(255,200,87,.5); color:var(--gold); font-weight:800; margin-bottom:10px; background:rgba(255,200,87,.08); }
+  .split { display:grid; grid-template-columns:1fr 1fr; gap:38px; align-items:center; }
+  .split.rev .copy { order:2; }
+  .copy h3 { margin:0 0 10px; font-size:clamp(24px,3vw,34px); line-height:1.1; color:#fff6e4; }
+  .copy p { color:#d6cbb8; margin:0 0 14px; }
+  .copy ul { margin:0 0 18px; padding-left:20px; color:#d6cbb8; }
+  .copy li { margin-bottom:8px; }
+  .copy li b { color:var(--gold); }
+  .phone { width:min(330px,72vw); margin:0 auto; border-radius:30px; padding:9px; border:1px solid rgba(255,200,87,.6); background:linear-gradient(180deg, rgba(24,19,44,.96), rgba(9,8,20,.98)); box-shadow:0 26px 64px rgba(0,0,0,.6), 0 0 46px rgba(255,138,61,.16); }
+  .phone img { display:block; width:100%; height:auto; border-radius:22px; border:1px solid rgba(10,8,20,.9); }
+  .evolve-grid { display:grid; grid-template-columns:repeat(5,1fr); gap:10px; margin-top:16px; }
+  .evo { border:1px solid var(--line); background:rgba(15,13,32,.7); border-radius:12px; padding:10px 12px; font-size:13px; }
+  .evo span { display:block; color:var(--muted); font-size:11px; letter-spacing:.08em; text-transform:uppercase; }
+  .evo b { color:#ffe6a8; font-size:14px; }
+  .evo i { font-style:normal; color:var(--muted); margin:0 4px; }
+  .stat-row { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-top:20px; }
+  .stat { text-align:center; padding:16px 10px; border:1px solid var(--line); border-radius:14px; background:rgba(15,13,32,.62); }
+  .stat b { display:block; font-size:30px; color:var(--gold); line-height:1; }
+  .stat span { font-size:12px; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); }
+  .gallery { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; }
+  .gallery figure { margin:0; border:1px solid var(--line); background:rgba(15,13,32,.64); border-radius:16px; padding:9px; }
+  .gallery img { width:100%; height:auto; display:block; border-radius:11px; }
+  .gallery figcaption { padding:8px 4px 3px; font-size:13px; color:var(--muted); text-align:center; }
+  .modes { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+  .modes .panel h3 { margin:0 0 6px; color:var(--gold); font-size:18px; }
+  .modes .panel p { margin:0 0 8px; color:#d6cbb8; font-size:15px; }
+  .modes .panel small { color:var(--muted); font-size:13px; }
+  .closing { text-align:center; padding:64px 22px 76px; }
+  .closing h2 { margin-bottom:10px; }
+  .closing p { color:var(--muted); max-width:620px; margin:0 auto 22px; }
+  footer { border-top:1px solid var(--line); padding:26px 0 40px; color:var(--muted); font-size:14px; }
+  footer .wrap { display:flex; flex-wrap:wrap; gap:12px 22px; justify-content:space-between; align-items:center; }
+  footer a { color:#e6d7bc; font-weight:600; }
+  @media (max-width:900px) {
+    .hero { grid-template-columns:1fr; padding-top:46px; }
+    .hero-art { max-width:460px; margin:0 auto; }
+    .loop, .modes { grid-template-columns:1fr; }
+    .split { grid-template-columns:1fr; gap:24px; }
+    .split.rev .copy { order:0; }
+    .evolve-grid { grid-template-columns:repeat(2,1fr); }
+    .gallery { grid-template-columns:repeat(2,1fr); }
+    .stat-row { grid-template-columns:repeat(2,1fr); }
+  }
+  @media (max-width:560px) {
+    header.site .wrap { flex-wrap:wrap; padding-top:8px; padding-bottom:8px; }
+    nav.top { margin-left:0; gap:10px 14px; font-size:12px; }
+    .gallery { grid-template-columns:1fr 1fr; gap:10px; }
+  }
+</style>
+</head>
+<body>
+<div class="bg-wrap"></div>
+<div class="rose-wrap"></div>
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="web/icon.png" alt="Sablewake lantern icon"><span>SABLEWAKE<small>EMBER HORDE</small></span></a>
+    <nav class="top" aria-label="Sections">
+      <a href="#vigil">The Vigil</a>
+      <a href="#cinder">Cinder Chains</a>
+      <a href="#awaken">Awaken</a>
+      <a href="#modes">Modes</a>
+      <a href="#gallery">Gallery</a>
+      <a href="support.html">Support</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero wrap" style="padding-left:0;padding-right:0;">
+    <div>
+      <div class="kicker">A one-thumb gothic survivor</div>
+      <h1 class="title">SABLEWAKE<em>EMBER HORDE</em></h1>
+      <p class="subtitle">Carry the last ember through the longest night.</p>
+      <p class="lede">Sablewake has gone dark. You are its last Lamplighter. Drag with one thumb, let your relics strike on their own, and ride cinder-chain explosions through eight minutes of horde until the Unlit King falls at the final bell.</p>
+      <ul class="chips">
+        <li class="p">Premium · No Ads</li>
+        <li class="p">No In-App Purchases</li>
+        <li>Fully Offline</li>
+        <li class="c">iPhone &amp; iPad</li>
+        <li class="v">English</li>
+      </ul>
+      <div class="actions">
+        <a class="btn primary" href="#modes">Explore the Vigil</a>
+        <a class="btn ghost" href="support.html">Support</a>
+        <span class="soon">Coming to the App Store</span>
+      </div>
+    </div>
+    <div class="hero-art" aria-label="Sablewake screenshots">
+      <img class="shift" src="web/shots/shot-01.jpg" alt="Sablewake title screen with lantern crest and Begin Vigil button">
+      <img src="web/shots/shot-02.jpg" alt="The Unlit King boss battle surrounded by the horde">
+    </div>
+  </section>
+
+  <section id="vigil">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">The last watch</div>
+        <h2>HOLD THE NIGHT. ONE THUMB IS ENOUGH.</h2>
+        <p>Sablewake is built for short watches and long dark nights: pure movement, automatic relics, and a build that turns into fireworks in your hand. Every run lasts at most eight minutes, and every death feeds the next vigil.</p>
+      </div>
+      <div class="loop">
+        <div class="panel">
+          <div class="num">1</div>
+          <h3>Drag to move</h3>
+          <p>Put a thumb anywhere on the field and drag. Your Lamplighter follows; relics aim, strike and chain all by themselves. No twin-stick, no buttons to mash.</p>
+        </div>
+        <div class="panel">
+          <div class="num">2</div>
+          <h3>Choose your relic</h3>
+          <p>Each level offers three cards: new relics, rank-ups to level 5, or linked rites that raise damage, cooldown, area and more. Six relics and six rites make a full build.</p>
+        </div>
+        <div class="panel">
+          <div class="num">3</div>
+          <h3>Break the final bell</h3>
+          <p>Four bosses ring the watch — Hollow Choir, Bone Vicar, Wax Matriarch, and at 7:10 the Unlit King. Survive to 8:00 with him slain and dawn breaks over Sablewake.</p>
+        </div>
+      </div>
+      <div class="stat-row">
+        <div class="stat"><b>10</b><span>Base relics</span></div>
+        <div class="stat"><b>10</b><span>Awakened forms</span></div>
+        <div class="stat"><b>5</b><span>Lamplighters</span></div>
+        <div class="stat"><b>8:00</b><span>One watch</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="cinder">
+    <div class="wrap split">
+      <div class="copy">
+        <div class="eyebrow" style="font-size:12px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--ember);">Cinder chains</div>
+        <h3>ONE DEATH LIGHTS THE NEXT.</h3>
+        <p>Many relics mark shades with Cinder. When a marked enemy dies it bursts, scorching everything nearby and spreading Cinder to the survivors. In a dense pack, a single kill cascades into a dozen explosions.</p>
+        <ul>
+          <li><b>Tag</b> the pack with Cinder from bolts, fans, censers and sigils.</li>
+          <li><b>Detonate</b> the first marked shade and watch the chain jump outward.</li>
+          <li><b>Cascade</b> through elites and bosses with area and cinder scaling.</li>
+        </ul>
+        <p>Add Blaze heat for kill-streak damage, and tap the Wick Burst seal when the ring closes in to clear space and ward off harm for a heartbeat.</p>
+      </div>
+      <div class="phone"><img src="web/shots/shot-03.jpg" alt="Cinder chain explosions in the middle of a dense horde"></div>
+    </div>
+  </section>
+
+  <section id="awaken">
+    <div class="wrap">
+      <div class="split rev">
+        <div class="copy">
+          <div class="eyebrow" style="font-size:12px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--violet);">Awakenings</div>
+          <h3>LEVEL A RELIC. RAISE ITS RITE. TURN IT INTO A LEGEND.</h3>
+          <p>Bring a relic to level 5 and its linked rite to level 3 or higher. On your next level-up, the Awakened form appears as a golden card — a new attack pattern, not just a bigger number.</p>
+          <p>Ten relics pair with ten rites. Discover every pairing in the Compendium, then chase the golden cards that fit your watch.</p>
+          <div class="evolve-grid">
+            <div class="evo"><span>Relic</span><b>Cinder Bolt</b><i>→</i><b>Sunlance</b></div>
+            <div class="evo"><span>Relic</span><b>Halo Blades</b><i>→</i><b>Eclipse Crown</b></div>
+            <div class="evo"><span>Relic</span><b>Censer Swing</b><i>→</i><b>Dawn Censer</b></div>
+            <div class="evo"><span>Relic</span><b>Moth Swarm</b><i>→</i><b>Seraph Swarm</b></div>
+            <div class="evo"><span>Relic</span><b>Chain Spark</b><i>→</i><b>Tempest Choir</b></div>
+            <div class="evo"><span>Relic</span><b>Thorn Hymn</b><i>→</i><b>Requiem Field</b></div>
+            <div class="evo"><span>Relic</span><b>Candle Fan</b><i>→</i><b>Pyre Choir</b></div>
+            <div class="evo"><span>Relic</span><b>Glass Rain</b><i>→</i><b>Winter Peal</b></div>
+            <div class="evo"><span>Relic</span><b>Belladonna</b><i>→</i><b>Moon Reaper</b></div>
+            <div class="evo"><span>Relic</span><b>Grave Sigil</b><i>→</i><b>Sunburst Sigil</b></div>
+          </div>
+        </div>
+        <div class="phone"><img src="web/shots/shot-04.jpg" alt="Level-up screen offering an Awakened Eclipse Crown gold card"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="modes">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">Ways to keep watch</div>
+        <h2>FIVE LAMPLIGHTERS. THREE THREATS. ONE DAILY WATCH.</h2>
+        <p>Wren is balanced and bright; Mara burns hotter with less health; Tobias hurls faster, more frequent relics; Sister Ione trades speed for armour and gathered knowledge; and The Unlit is earned by breaking the King. Each pair of Lamplighter and Threat plays like a fresh puzzle.</p>
+      </div>
+      <div class="modes">
+        <div class="panel">
+          <h3>Vigil</h3>
+          <p>The main watch. Pick any unlocked Lamplighter and one of three Threat levels — Cinder, Flame or Eclipse — for score, soot and lore.</p>
+          <small>8 minutes · 4 bosses · Endless horde</small>
+        </div>
+        <div class="panel">
+          <h3>Daily Watch</h3>
+          <p>A fixed seed for every lamplighter each day. One shared configuration, one shared horde, a streak to protect and a daily best to beat.</p>
+          <small>One attempt per day · Streaks · Leaderboard-free</small>
+        </div>
+        <div class="panel">
+          <h3>Sanctum</h3>
+          <p>Spend the soot you earn on six permanent Ember Rites: damage, movement, health, experience, starting armour and soot gain. Every failed watch still moves you forward.</p>
+          <small>6 permanent rites · Best score tracked per Lamplighter</small>
+        </div>
+      </div>
+      <div style="margin-top:26px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px;align-items:start;">
+        <div class="phone" style="width:100%;"><img src="web/shots/shot-05.jpg" alt="Lamplighter selection screen with Wren, Mara, Tobias, Sister Ione and The Unlit"></div>
+        <div class="phone" style="width:100%;"><img src="web/shots/shot-06.jpg" alt="Sanctum screen with six permanent Ember Rites"></div>
+        <div class="phone" style="width:100%;"><img src="web/shots/shot-07.jpg" alt="Compendium bestiary listing shades and bosses"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="gallery">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">A look inside the watch</div>
+        <h2>GOTHIC MIDNIGHT IN ONE HAND.</h2>
+        <p>Hand-drawn vector scenes in midnight indigo, rose-window stained glass and ember gold, with procedural audio and no asset downloads after install.</p>
+      </div>
+      <div class="gallery">
+        <figure><img src="web/shots/shot-01.jpg" alt="Title screen and lantern crest"><figcaption>Hold the night</figcaption></figure>
+        <figure><img src="web/shots/shot-02.jpg" alt="The Unlit King boss fight"><figcaption>The Unlit King</figcaption></figure>
+        <figure><img src="web/shots/shot-03.jpg" alt="Cinder chains exploding"><figcaption>Cinder chains</figcaption></figure>
+        <figure><img src="web/shots/shot-04.jpg" alt="Awakened relic gold card"><figcaption>Awakened relics</figcaption></figure>
+        <figure><img src="web/shots/shot-05.jpg" alt="Five lamplighters"><figcaption>Five curses</figcaption></figure>
+        <figure><img src="web/shots/shot-06.jpg" alt="Sanctum permanent rites"><figcaption>Sanctum rites</figcaption></figure>
+        <figure><img src="web/shots/shot-07.jpg" alt="Bestiary of shades"><figcaption>Know the shades</figcaption></figure>
+        <figure><img src="web/shots/shot-08.jpg" alt="Victory result screen"><figcaption>Dawn watch</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="closing">
+    <div class="eyebrow" style="font-size:12px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);">Premium and private by design</div>
+    <h2>THE LAST EMBER IS YOURS TO CARRY.</h2>
+    <p>Pay once, keep it forever. No accounts, no analytics, no ads, no in-app purchases, no tracking. All progress and settings live on your device, and the whole watch plays offline.</p>
+    <div class="actions" style="justify-content:center;">
+      <a class="btn primary" href="support.html">Read the support guide</a>
+      <a class="btn ghost" href="privacy.html">Privacy policy</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>© 2026 Sablewake. Made for iPhone and iPad. · <a href="mailto:lm203688@gmail.com">lm203688@gmail.com</a></div>
+    <div><a href="index.html">Home</a> · <a href="privacy.html">Privacy</a> · <a href="support.html">Support</a></div>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,77 @@
+name: sablewake-ci
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install helpers
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq xvfb wget unzip python3-pip
+          python3 -m pip install --quiet pillow
+
+      - name: Download Godot 4.8 (Linux)
+        run: |
+          wget -q https://github.com/godotengine/godot/releases/download/4.8-stable/Godot_v4.8-stable_linux.x86_64.zip
+          unzip -q Godot_v4.8-stable_linux.x86_64.zip
+          chmod +x Godot_v4.8-stable_linux.x86_64
+
+      - name: Verify project config and main-scene boot
+        run: |
+          grep -q 'run/main_scene="res://scenes/Sablewake.tscn"' project.godot
+          grep -q 'import_etc2_astc=true' project.godot
+          grep -q 'window/handheld/orientation=1' project.godot
+          test -f export_presets.cfg
+          grep -q 'com.lixing.sablewake' export_presets.cfg
+          timeout 25 ./Godot_v4.8-stable_linux.x86_64 --headless --path . --quit-after 3 || test $? -eq 124
+
+      - name: Import assets
+        run: ./Godot_v4.8-stable_linux.x86_64 --headless --path . --import
+
+      - name: Rules tests (weapons, cinder chains, evolutions, bosses, save, daily)
+        run: timeout 360 ./Godot_v4.8-stable_linux.x86_64 --headless --path . --script tests/test_rules.gd
+
+      - name: UI smoke (all menus, run loop, level-up, pause, result)
+        run: |
+          xvfb-run -a -s "-screen 0 720x1280x24" \
+            timeout 200 ./Godot_v4.8-stable_linux.x86_64 --path . --resolution 360x640 \
+            --script tests/smoke_ui.gd -- --capture
+
+      - name: Render 1024 app icon
+        run: |
+          xvfb-run -a -s "-screen 0 1200x1200x24" \
+            timeout 120 ./Godot_v4.8-stable_linux.x86_64 --path . --resolution 1024x1024 \
+            --audio-driver Dummy --script scripts/render_icon.gd
+          test -f assets/icon.png
+
+      - name: Capture screenshots (720x1280)
+        run: |
+          mkdir -p shots
+          SABLE_SHOT_DIR="$PWD/shots" xvfb-run -a -s "-screen 0 1440x2560x24" \
+            timeout 260 ./Godot_v4.8-stable_linux.x86_64 --path . --resolution 720x1280 \
+            --audio-driver Dummy --script scripts/capture_shots.gd -- --capture
+          test "$(ls shots/*.png | wc -l)" -eq 14 || { echo "shots wrong count"; exit 1; }
+
+      - name: Compose App Store frames (8 iPhone + 8 iPad)
+        run: python3 tools/make_store_shots.py shots store
+
+      - name: Validate static Pages bundle and assets
+        run: python3 tools/check_pages.py
+
+      - name: Upload screenshots and store frames
+        uses: actions/upload-artifact@v4
+        with:
+          name: sablewake-shots
+          path: |
+            shots/*.png
+            store/*.png
+          if-no-files-found: error
